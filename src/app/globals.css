@@ -74,15 +74,18 @@ a { color: var(--ink); text-underline-offset: 0.2em; }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 500; }
 .control { position: relative; }
-.control input {
-  width: 100%; min-height: 48px; padding: 10px 14px;
+.control :is(input, textarea, select) {
+  display: block; width: 100%; min-height: 48px; padding: 10px 14px;
   border: 1.5px solid var(--border); border-radius: 8px;
   background: var(--sheet); color: var(--ink-strong);
   font: inherit;
 }
-.control input:hover { border-color: var(--ink-soft); }
-.control input:focus-visible { border-color: var(--ink); outline-offset: 1px; border-radius: 8px; }
-.control input[aria-invalid="true"] { border-color: var(--pen); }
+.control :is(input, textarea, select):hover { border-color: var(--ink-soft); }
+.control :is(input, textarea, select):focus-visible { border-color: var(--ink); outline-offset: 1px; border-radius: 8px; }
+/* Date and number inputs have different natural heights. */
+.control :is(input, select) { height: 50px; }
+.control textarea { resize: vertical; }
+.control :is(input, textarea, select)[aria-invalid="true"] { border-color: var(--pen); }
 .control input[readonly] { background: var(--desk); color: var(--ink-soft); }
 .control input[type="password"], .control:has(.reveal) input { padding-right: 76px; }
 .reveal {
@@ -94,6 +97,8 @@ a { color: var(--ink); text-underline-offset: 0.2em; }
 .note { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
 .note.error { color: var(--pen); }
 .form-message { padding: 12px 14px; border: 1.5px solid var(--pen); border-radius: 8px; background: #fff3f4; color: #8f1327; }
+
+.back { display: inline-block; margin-bottom: 14px; padding-block: 6px; }
 
 .page { padding-block: 32px 80px; }
 .empty { display: grid; justify-items: start; gap: 14px; max-width: 60ch; padding-block: 24px; }

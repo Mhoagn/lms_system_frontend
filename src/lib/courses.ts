@@ -1,0 +1,45 @@
+import { api } from "./api";
+
+export type CourseStatus = "DRAFT" | "PUBLISHED";
+
+/** Dates are plain days such as "2027-01-04", in Vietnam. */
+export type CourseSummary = {
+  id: string;
+  title: string;
+  startDate: string;
+  totalWeeks: number;
+  status: CourseStatus;
+  lessonCount: number;
+};
+
+export type LessonOutline = { id: string; weekNo: number; position: number; title: string };
+
+export type Week = { weekNo: number; opensOn: string; lessons: LessonOutline[] };
+
+export type Course = {
+  id: string;
+  title: string;
+  description: string;
+  startDate: string;
+  totalWeeks: number;
+  status: CourseStatus;
+  joinCode: string | null;
+  weeks: Week[];
+};
+
+export type Lesson = LessonOutline & { courseId: string; content: string; updatedAt: string };
+
+export const coursePath = (id: string) => `/api/courses/${encodeURIComponent(id)}`;
+export const lessonPath = (id: string) => `/api/lessons/${encodeURIComponent(id)}`;
+
+/** "2027-01-04" to "04/01/2027". Cuts the text, because a Date could shift the day in another time zone. */
+export function formatDay(day: string): string {
+  const [year, month, date] = day.split("-");
+  return `${date}/${month}/${year}`;
+}
+
+/** The backend saves a lesson as a whole, so the current title and content are sent along. */
+export async function moveLesson(id: string, position: number): Promise<void> {
+  const { title, content, weekNo } = await api<Lesson>(lessonPath(id));
+  await api(lessonPath(id), { method: "PUT", body: { title, content, weekNo, position } });
+}
