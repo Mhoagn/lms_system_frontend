@@ -1,0 +1,29 @@
+.intro { margin-top: 10px; max-width: 60ch; color: var(--ink-soft); }
+.create { display: grid; grid-template-columns: minmax(0, 420px) auto; justify-content: start; gap: 8px 12px; margin-top: 28px; align-items: start; }
+.create > button { margin-top: 32px; min-height: 48px; }
+.formMessage { grid-column: 1 / -1; }
+
+.created { display: grid; gap: 12px; max-width: 760px; margin-top: 20px; padding: 20px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--sheet); }
+.created strong { font-weight: 550; }
+.copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+
+.heading { margin-top: 48px; font-size: 1.375rem; font-weight: 600; }
+.list { margin: 16px 0 0; padding: 0 20px; list-style: none; border: 1px solid var(--grid-strong); border-radius: 12px; background: var(--sheet); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 230px; gap: 8px 16px; align-items: center; min-height: 76px; padding-block: 12px; }
+.row + .row { border-top: 1px solid var(--grid-strong); }
+.who { display: grid; }
+.email { font-weight: 500; overflow-wrap: anywhere; }
+.status { font-weight: 500; color: var(--ink-soft); }
+.status[data-status="PENDING"] { color: var(--ink); }
+.status[data-status="ACCEPTED"] { color: #17683f; }
+.actions { display: flex; justify-content: flex-end; gap: 6px; }
+
+@media (max-width: 719px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .actions:empty { display: none; }
+}
+@media (max-width: 519px) {
+  .create, .copy { grid-template-columns: minmax(0, 1fr); }
+  .create > button { margin-top: 4px; }
+}

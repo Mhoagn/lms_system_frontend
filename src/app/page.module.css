@@ -1,0 +1,34 @@
+.hero { padding-block: clamp(24px, 5vw, 56px) clamp(56px, 8vw, 96px); }
+.intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px 40px; align-items: end; margin-bottom: 40px; }
+.hero h1 { font-size: clamp(2.125rem, 4.9vw, 3.5rem); font-weight: 650; line-height: 1.16; letter-spacing: -0.035em; }
+/* Breaks between the two halves of the sentence first. */
+.hero h1 span { display: inline-block; }
+.lead { display: grid; justify-items: start; gap: 20px; font-size: 1.125rem; }
+
+.sides { padding-block: 0 clamp(64px, 9vw, 112px); }
+.sides h2, .next h2 { font-size: clamp(1.625rem, 3.2vw, 2.25rem); font-weight: 600; }
+.sides h3 { font-size: 1.25rem; font-weight: 600; }
+.spread { display: grid; grid-template-columns: 1fr 1fr; margin-top: 32px; }
+.spread > div:first-child { padding-right: 48px; }
+/* The fold of an open notebook. */
+.spread > div:last-child { padding-left: 48px; border-left: 2px solid var(--pen-soft); }
+.spread ul { display: grid; gap: 20px; margin: 20px 0 0; padding: 0; list-style: none; }
+.spread strong { display: block; font-weight: 550; color: var(--ink); }
+
+.next { background: var(--ink); color: #e6e5fa; }
+.nextInner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px 64px; align-items: center; padding-block: clamp(56px, 8vw, 96px); }
+.next h2 { color: #fff; }
+.next p { margin-top: 18px; max-width: 56ch; }
+.next .status { color: var(--pen-soft); font-weight: 500; }
+
+.footer { padding-block: 32px 48px; color: var(--ink-soft); }
+.footer strong { font-weight: 550; color: var(--ink); }
+
+@media (max-width: 799px) {
+  .intro, .nextInner { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  .spread { grid-template-columns: 1fr; gap: 32px; }
+  .spread > div:first-child { padding-right: 0; }
+  .spread > div:last-child { padding: 32px 0 0; border-left: 0; border-top: 2px solid var(--pen-soft); }
+}

@@ -1,18 +1,43 @@
-# Frontend
+# Mini LMS frontend
 
-Khung Next.js (App Router, TypeScript) cho ứng dụng đặt vé máy bay mô phỏng. Xem [README gốc](../README.md) để biết phạm vi và kiến trúc dự án.
+Next.js (App Router, TypeScript). Backend là project `mini-lms-backend`.
 
-## Chạy cục bộ
+## Chạy ở máy
 
-Yêu cầu Node.js 20 trở lên.
+Cần Node.js 20.9 trở lên và backend chạy ở `http://localhost:8080`.
 
 ```bash
-cd frontend
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
-Mở http://localhost:3000. Trên PowerShell, dùng `Copy-Item .env.example .env.local` thay cho `cp` nếu cần.
+Mở http://localhost:3000. Muốn đổi cấu hình thì chép `.env.example` thành `.env.local`:
 
-`NEXT_PUBLIC_API_BASE_URL` là địa chỉ backend Spring Boot. `src/lib/api.ts` là hàm gọi API dùng chung. Trang chủ hiện là khung giao diện; biểu mẫu tìm kiếm được vô hiệu hóa cho tới khi API chuyến bay được triển khai.
+| Biến | Ý nghĩa |
+|---|---|
+| `BACKEND_URL` | Địa chỉ backend. Mặc định `http://localhost:8080` |
+| `NEXT_PUBLIC_ADMIN_EMAIL` | Email quản trị viên, hiện cho giảng viên chưa có link mời. Bỏ trống thì không hiện địa chỉ |
+
+## Gọi API
+
+- Trình duyệt chỉ gọi `/api/...` trên chính trang này. `next.config.ts` chuyển tiếp sang backend, nên cookie đăng nhập dùng được mà không cần CORS.
+- Dùng hàm `api()` trong `src/lib/api.ts`. Hàm này tự xin access token mới khi token cũ hết hạn, và ném `ApiError` có `code`, `message`, `fields`.
+- `AuthProvider` hỏi `/api/me` một lần khi mở trang. Lấy user bằng `useAuth()`.
+- Trang cần đăng nhập thì bọc bằng `RequireAuth`.
+
+## Các trang
+
+| Đường dẫn | Ai xem |
+|---|---|
+| `/` | Mọi người |
+| `/login`, `/register` | Mọi người |
+| `/register/instructor?token=...` | Giảng viên có link mời |
+| `/courses` | Sinh viên, giảng viên. Đang là trang tạm |
+| `/admin/invites` | Quản trị viên |
+
+## Kiểm tra trước khi push
+
+```bash
+npm run typecheck
+npm run build
+```
