@@ -15,7 +15,7 @@ Mở http://localhost:3000. Muốn đổi cấu hình thì chép `.env.example` 
 
 | Biến | Ý nghĩa |
 |---|---|
-| `BACKEND_URL` | Địa chỉ backend. Mặc định `http://localhost:8080` |
+| `BACKEND_URL` | Địa chỉ backend, không có dấu `/` ở cuối. Mặc định là `http://localhost:8080` khi `npm run dev`, và backend trên Railway khi `npm run build` (Vercel dùng bản này) |
 | `NEXT_PUBLIC_ADMIN_EMAIL` | Email quản trị viên, hiện cho giảng viên chưa có link mời. Bỏ trống thì không hiện địa chỉ |
 
 ## Gọi API
