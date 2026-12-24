@@ -1,35 +1,65 @@
+import { AdminContact } from "@/components/admin-contact";
+import { RewatchChart } from "@/components/rewatch-chart";
+import { SiteHeader } from "@/components/site-header";
+import { StartLink } from "@/components/start-link";
+import { WeekBook } from "@/components/week-book";
+import styles from "./page.module.css";
+
 export default function HomePage() {
   return (
-    <main className="container">
-      <header className="site-header">
-        <a className="brand" href="/">Flight Booking Demo</a>
-        <nav aria-label="Điều hướng chính">
-          <a href="#search">Tìm chuyến bay</a>
-          <a href="#about">Giới thiệu</a>
-        </nav>
-      </header>
-
-      <section className="hero" id="search">
-        <span className="eyebrow">DỰ ÁN MÔ PHỎNG</span>
-        <h1>Hành trình của bạn bắt đầu ở đây.</h1>
-        <p>Tìm chuyến bay, chọn ghế và theo dõi vé trong một quy trình đặt chỗ mô phỏng.</p>
-        <div className="search-panel">
-          <h2>Tìm chuyến bay</h2>
-          <p>Biểu mẫu tìm kiếm sẽ kết nối với API Spring Boot khi chức năng chuyến bay sẵn sàng.</p>
-          <div className="fields">
-            <label>Nơi đi<input type="text" placeholder="Thành phố khởi hành" disabled /></label>
-            <label>Nơi đến<input type="text" placeholder="Thành phố đến" disabled /></label>
-            <label>Ngày bay<input type="date" disabled /></label>
-            <label>Hành khách<input type="number" value="1" disabled readOnly /></label>
+    <>
+      <SiteHeader />
+      <main>
+        <section className={`wrap ${styles.hero}`}>
+          <div className={styles.intro}>
+            <h1><span>Học theo từng tuần,</span> <span>biết rõ mình đang ở đâu.</span></h1>
+            <div className={styles.lead}>
+              <p>Bài học và video mở dần theo lịch của lớp. Học xong bài nào, đánh dấu bài đó.</p>
+              <StartLink />
+            </div>
           </div>
-          <button type="button" disabled>Tìm chuyến bay</button>
-        </div>
-      </section>
+          <WeekBook />
+        </section>
 
-      <section className="notice" id="about">
-        <h2>Thông tin về bản mô phỏng</h2>
-        <p>Ứng dụng không đặt chỗ, thu tiền hay phát hành vé thật với hãng bay. Trạng thái ghế, thanh toán và vé sẽ được xác nhận bởi backend.</p>
-      </section>
-    </main>
+        <section className={`wrap ${styles.sides}`}>
+          <h2>Một khóa học, nhìn từ hai phía</h2>
+          <div className={styles.spread}>
+            <div>
+              <h3>Sinh viên</h3>
+              <ul>
+                <li><strong>Vào lớp bằng mã.</strong> Giảng viên đưa mã, bạn nhập một lần là xong.</li>
+                <li><strong>Biết tuần này học gì.</strong> Tuần chưa tới vẫn thấy tên bài, đến ngày thì mở.</li>
+                <li><strong>Xem video ngay trong bài.</strong> Tua lại đoạn khó bao nhiêu lần cũng được.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Giảng viên</h3>
+              <ul>
+                <li><strong>Soạn trước, mở sau.</strong> Khóa học ở dạng nháp cho tới khi bạn sẵn sàng.</li>
+                <li><strong>Đặt lịch một lần.</strong> Chọn ngày bắt đầu và số tuần, các tuần tự mở theo lịch.</li>
+                <li><strong>Thấy tiến độ từng người.</strong> Ai đã học mấy bài, xem ngay trong danh sách lớp.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.next}>
+          <div className={`wrap ${styles.nextInner}`}>
+            <div>
+              <h2>Sắp tới: nhận ra sớm bạn nào đang cần giúp</h2>
+              <p>
+                Đoạn video nào cả lớp phải tua lại, và ai xem rồi mà quiz vẫn sai? Ghép hai dữ liệu này, giảng viên
+                biết nên giảng lại phần nào và hỏi thăm ai, trước khi tới kỳ thi.
+              </p>
+              <p className={styles.status}>Phần này đang được phát triển.</p>
+            </div>
+            <RewatchChart />
+          </div>
+        </section>
+      </main>
+      <footer className={`wrap ${styles.footer}`}>
+        <p><strong>Bạn là giảng viên?</strong> <AdminContact /></p>
+      </footer>
+    </>
   );
 }

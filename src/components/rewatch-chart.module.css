@@ -1,0 +1,9 @@
+.figure { margin: 0; }
+.figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption { margin-top: 12px; font-size: 0.9375rem; color: #c9c7ec; }
+.grid path { stroke: #4a4597; stroke-width: 1; }
+.grid .axis { stroke: #a5a2dc; stroke-width: 1.5; }
+.line { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; }
+.circle { fill: none; stroke: var(--pen-soft); stroke-width: 3; stroke-linecap: round; }
+.labels text { fill: #c9c7ec; font: 400 16px var(--body); }
+.remark { paint-order: stroke; stroke: var(--ink); stroke-width: 8px; stroke-linejoin: round; fill: var(--pen-soft); font: 500 21px var(--handwriting); }
