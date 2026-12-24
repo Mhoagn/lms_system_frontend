@@ -15,7 +15,7 @@ Mở http://localhost:3000. Muốn đổi cấu hình thì chép `.env.example` 
 
 | Biến | Ý nghĩa |
 |---|---|
-| `BACKEND_URL` | Địa chỉ backend, không có dấu `/` ở cuối. Mặc định là `http://localhost:8080` khi `npm run dev`, và backend trên Railway khi `npm run build` (Vercel dùng bản này) |
+| `BACKEND_URL` | Địa chỉ backend, không có dấu `/` ở cuối. `npm run dev` mặc định dùng `http://localhost:8080`. `npm run build` bắt buộc phải có biến này; trên Vercel đặt trong Settings → Environment Variables |
 | `NEXT_PUBLIC_ADMIN_EMAIL` | Email quản trị viên, hiện cho giảng viên chưa có link mời. Bỏ trống thì không hiện địa chỉ |
 
 ## Gọi API
@@ -23,6 +23,7 @@ Mở http://localhost:3000. Muốn đổi cấu hình thì chép `.env.example` 
 - Trình duyệt chỉ gọi `/api/...` trên chính trang này. `next.config.ts` chuyển tiếp sang backend, nên cookie đăng nhập dùng được mà không cần CORS.
 - Dùng hàm `api()` trong `src/lib/api.ts`. Hàm này tự xin access token mới khi token cũ hết hạn, và ném `ApiError` có `code`, `message`, `fields`.
 - `AuthProvider` hỏi `/api/me` một lần khi mở trang. Lấy user bằng `useAuth()`.
+- Mọi tab dùng chung cookie nên mỗi trình duyệt chỉ có một tài khoản. Khi một tab đăng nhập hoặc đăng xuất, các tab khác hỏi lại `/api/me`.
 - Trang cần đăng nhập thì bọc bằng `RequireAuth`.
 
 ## Các trang
