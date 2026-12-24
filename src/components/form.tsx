@@ -65,33 +65,56 @@ export function problems(found: FieldErrors): FieldErrors {
   return Object.fromEntries(Object.entries(found).filter(([, text]) => text));
 }
 
-type FieldProps = Omit<React.ComponentProps<"input">, "id"> & { label: string; error?: string; hint?: string };
+type Labels = { label: string; error?: string; hint?: string };
+type ControlProps = { id: string; "aria-invalid"?: true; "aria-describedby"?: string };
 
-export function Field({ label, error, hint, type, ...input }: FieldProps) {
+/** The label above a control and the hint or error below it. */
+function FieldFrame({ label, error, hint, children }: Labels & { children: (control: ControlProps) => React.ReactNode }) {
   const id = useId();
-  const [shown, setShown] = useState(false);
-  const isPassword = type === "password";
   const note = error || hint;
-
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       <div className="control">
-        <input
-          {...input}
-          id={id}
-          type={isPassword && shown ? "text" : type}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={note ? `${id}-note` : undefined}
-        />
-        {isPassword && (
-          <button type="button" className="reveal" aria-pressed={shown} aria-label="Hiện mật khẩu" onClick={() => setShown(!shown)}>
-            {shown ? "Ẩn" : "Hiện"}
-          </button>
-        )}
+        {children({ id, "aria-invalid": error ? true : undefined, "aria-describedby": note ? `${id}-note` : undefined })}
       </div>
       {note && <p id={`${id}-note`} className={error ? "note error" : "note"}>{note}</p>}
     </div>
+  );
+}
+
+export function Field({ label, error, hint, type, ...input }: Omit<React.ComponentProps<"input">, "id"> & Labels) {
+  const [shown, setShown] = useState(false);
+  const isPassword = type === "password";
+  return (
+    <FieldFrame label={label} error={error} hint={hint}>
+      {(control) => (
+        <>
+          <input {...input} {...control} type={isPassword && shown ? "text" : type} />
+          {isPassword && (
+            <button type="button" className="reveal" aria-pressed={shown} aria-label="Hiện mật khẩu" onClick={() => setShown(!shown)}>
+              {shown ? "Ẩn" : "Hiện"}
+            </button>
+          )}
+        </>
+      )}
+    </FieldFrame>
+  );
+}
+
+export function TextArea({ label, error, hint, ...textarea }: Omit<React.ComponentProps<"textarea">, "id"> & Labels) {
+  return (
+    <FieldFrame label={label} error={error} hint={hint}>
+      {(control) => <textarea {...textarea} {...control} />}
+    </FieldFrame>
+  );
+}
+
+export function Select({ label, error, hint, ...select }: Omit<React.ComponentProps<"select">, "id"> & Labels) {
+  return (
+    <FieldFrame label={label} error={error} hint={hint}>
+      {(control) => <select {...select} {...control} />}
+    </FieldFrame>
   );
 }
 

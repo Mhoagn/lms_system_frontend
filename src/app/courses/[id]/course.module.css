@@ -1,0 +1,42 @@
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+.head h1 { flex: 1 1 320px; overflow-wrap: anywhere; }
+.facts { margin-top: 10px; color: var(--ink-soft); }
+.description { margin-top: 14px; max-width: 68ch; white-space: pre-line; overflow-wrap: anywhere; }
+.draft { margin-top: 14px; font: 500 1.125rem/1.4 var(--handwriting); color: var(--pen); }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* One notebook page: weeks in the margin, lessons right of the red line. */
+.book {
+  --margin: 168px;
+  position: relative; margin: 24px 0 0; padding: 0; list-style: none;
+  border: 1px solid var(--grid-strong); border-radius: 4px 14px 14px 4px; background: var(--sheet);
+}
+.book::before { content: ""; position: absolute; inset: 0 auto 0 var(--margin); width: 2px; background: var(--pen-soft); }
+.week { display: grid; grid-template-columns: var(--margin) minmax(0, 1fr); }
+.week + .week { border-top: 1px solid var(--grid-strong); }
+.margin { padding: 18px 20px; }
+.margin h2 { font-size: 1.125rem; font-weight: 600; }
+.margin p { font-size: 0.9375rem; color: var(--ink-soft); }
+.lines { padding: 10px 16px 10px 26px; }
+
+.lessons { margin: 0; padding: 0; list-style: none; }
+.lessons li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--grid); }
+.lessons a { flex: 1; min-width: 0; padding-block: 10px; font-weight: 450; text-decoration: none; overflow-wrap: anywhere; }
+.lessons a:hover { text-decoration: underline; }
+.arrows { display: flex; flex: none; }
+.arrows button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+.arrows button:hover { background: #dbe3f2; }
+.arrows button[aria-disabled] { opacity: 0.3; background: none; cursor: default; }
+.arrows path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.addButton { gap: 8px; margin: 4px 0 4px -14px; }
+.addButton::before { content: "+" / ""; font-size: 1.25em; line-height: 1; }
+.add { display: grid; gap: 12px; max-width: 560px; padding-block: 14px; }
+.addActions { display: flex; gap: 6px; }
+
+@media (max-width: 639px) {
+  .book { --margin: 14px; }
+  .week { grid-template-columns: minmax(0, 1fr); padding-left: 16px; }
+  .margin { display: flex; align-items: baseline; gap: 10px; padding: 16px 14px 0; }
+  .lines { padding: 4px 8px 10px 14px; }
+}

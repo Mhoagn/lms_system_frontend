@@ -1,0 +1,7 @@
+.form { display: grid; gap: 22px; max-width: 640px; margin-top: 28px; }
+.schedule { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; align-items: start; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+@media (max-width: 479px) {
+  .schedule { grid-template-columns: 1fr; }
+}
