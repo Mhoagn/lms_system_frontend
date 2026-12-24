@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import type { Role, User } from "@/lib/api";
 import { homeFor } from "@/lib/navigation";
 import { useAuth } from "./auth-provider";
@@ -26,7 +26,8 @@ export function RequireAuth({ roles, children }: { roles: Role[]; children: (use
   let content: React.ReactNode;
   if (auth.status === "signed-in") {
     content = roles.includes(auth.user.role) ? (
-      children(auth.user)
+      // The key drops everything the page holds when another account signs in from a different tab.
+      <Fragment key={auth.user.id}>{children(auth.user)}</Fragment>
     ) : (
       <div className="empty">
         <h1>Trang này không dành cho tài khoản của bạn</h1>
