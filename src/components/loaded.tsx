@@ -26,6 +26,16 @@ export function Loaded<T>({ request, children }: { request: Loading<T>; children
       </div>
     );
   }
+  // Not enrolled, or a week that is not open yet. The message says which, and trying again does not help.
+  if (error.status === 403) {
+    return (
+      <div className="empty" role="alert">
+        <h1>Bạn chưa xem được trang này</h1>
+        <p>{error.message}</p>
+        <Link className="button" href="/courses">Về danh sách khóa học</Link>
+      </div>
+    );
+  }
   return (
     <div className="empty" role="alert">
       <h1>Chưa tải được dữ liệu</h1>

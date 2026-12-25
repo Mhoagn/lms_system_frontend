@@ -21,7 +21,6 @@ export function StudentCourses() {
             <p className={styles.none}>Bạn chưa vào khóa học nào. Nhập mã giảng viên gửi để bắt đầu.</p>
           ) : (
             <ul className={styles.shelf}>
-              {/* Without a link until students can open a course (phase 1, S2). */}
               {courses.map((course) => <li key={course.id}><Cover course={course} /></li>)}
             </ul>
           )}

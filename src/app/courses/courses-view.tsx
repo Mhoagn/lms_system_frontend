@@ -35,7 +35,7 @@ function InstructorCourses() {
               <Link className="button" href="/courses/new">Tạo khóa học</Link>
             </div>
             <ul className={styles.shelf}>
-              {courses.map((course) => <li key={course.id}><Cover course={course} href={`/courses/${course.id}`} /></li>)}
+              {courses.map((course) => <li key={course.id}><Cover course={course} /></li>)}
             </ul>
           </>
         )

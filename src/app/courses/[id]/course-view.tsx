@@ -10,10 +10,14 @@ import { coursePath, formatDay, moveLesson, type Course, type Week } from "@/lib
 import { messageOf, useApi } from "@/lib/use-api";
 import styles from "./course.module.css";
 import { PublishCourse } from "./publish-course";
+import { StudentCourse } from "./student-course";
 
-/** The instructor's view of a course. Students get theirs in phase 1, step 3. */
 export function CourseView({ id }: { id: string }) {
-  return <RequireAuth roles={["INSTRUCTOR"]}>{() => <InstructorCourse id={id} />}</RequireAuth>;
+  return (
+    <RequireAuth roles={["STUDENT", "INSTRUCTOR"]}>
+      {(user) => (user.role === "INSTRUCTOR" ? <InstructorCourse id={id} /> : <StudentCourse id={id} />)}
+    </RequireAuth>
+  );
 }
 
 function InstructorCourse({ id }: { id: string }) {
