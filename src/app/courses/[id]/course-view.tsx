@@ -9,6 +9,7 @@ import { api } from "@/lib/api";
 import { coursePath, formatDay, moveLesson, type Course, type Week } from "@/lib/courses";
 import { messageOf, useApi } from "@/lib/use-api";
 import styles from "./course.module.css";
+import { PublishCourse } from "./publish-course";
 
 /** The instructor's view of a course. Students get theirs in phase 1, step 3. */
 export function CourseView({ id }: { id: string }) {
@@ -28,7 +29,7 @@ function InstructorCourse({ id }: { id: string }) {
           </div>
           <p className={styles.facts}>{course.totalWeeks} tuần, bắt đầu {formatDay(course.startDate)}</p>
           {course.description && <p className={styles.description}>{course.description}</p>}
-          {course.status === "DRAFT" && <p className={styles.draft}>Bản nháp, sinh viên chưa thấy</p>}
+          <PublishCourse course={course} onChange={request.reload} />
           <Weeks course={course} onChange={request.reload} />
         </>
       )}
