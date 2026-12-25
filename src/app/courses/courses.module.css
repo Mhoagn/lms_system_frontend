@@ -2,6 +2,14 @@
 
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 28px; margin: 32px 0 0; padding: 0; list-style: none; }
 
+.join { display: grid; gap: 10px; max-width: 520px; margin-top: 24px; }
+.joinRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+/* Level with the input, which sits below its label. */
+.joinRow button { height: 50px; margin-top: calc(1.65rem + 6px); }
+.join .code { font: 600 1.125rem/1.5 ui-monospace, Consolas, monospace; letter-spacing: 0.1em; }
+.joined { font-weight: 500; color: var(--ink); }
+.none { margin-top: 24px; color: var(--ink-soft); }
+
 /* An exercise book: a dark spine on the left and a white name label on the cover. */
 .cover {
   position: relative; display: flex; flex-direction: column; justify-content: flex-start;
@@ -11,11 +19,11 @@
   transition: background-color 0.15s;
 }
 .cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 16px; border-radius: 4px 0 0 4px; background: var(--pen-soft); }
-.cover:hover { background: #353091; }
+a.cover:hover { background: #353091; }
 /* A draft still has its plain paper wrapping. */
 .cover[data-status="DRAFT"] { background: #cfdaee; }
 .cover[data-status="DRAFT"]::before { background: #a9bbdc; }
-.cover[data-status="DRAFT"]:hover { background: #c1cfe9; }
+a.cover[data-status="DRAFT"]:hover { background: #c1cfe9; }
 
 .label { display: grid; padding: 16px 18px 12px; border: 1.5px solid var(--ink); border-radius: 6px; outline: 4px solid var(--sheet); background: var(--sheet); color: var(--ink-strong); }
 .title {
@@ -24,3 +32,8 @@
 }
 .line { padding-block: 5px; border-top: 1px solid var(--grid-strong); font-size: 0.9375rem; color: var(--ink-soft); }
 .draft { position: absolute; right: 22px; bottom: 12px; font: 500 1.25rem/1.4 var(--handwriting); color: var(--pen); transform: rotate(-4deg); }
+
+@media (max-width: 479px) {
+  .joinRow { grid-template-columns: minmax(0, 1fr); }
+  .joinRow button { margin-top: 0; }
+}

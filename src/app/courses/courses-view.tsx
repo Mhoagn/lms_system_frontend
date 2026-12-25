@@ -3,25 +3,17 @@
 import Link from "next/link";
 import { Loaded } from "@/components/loaded";
 import { RequireAuth } from "@/components/require-auth";
-import { formatDay, type CourseSummary } from "@/lib/courses";
+import type { CourseSummary } from "@/lib/courses";
 import { useApi } from "@/lib/use-api";
+import { Cover } from "./cover";
 import styles from "./courses.module.css";
+import { StudentCourses } from "./student-courses";
 
 export function CoursesView() {
   return (
     <RequireAuth roles={["STUDENT", "INSTRUCTOR"]}>
-      {(user) => (user.role === "INSTRUCTOR" ? <InstructorCourses /> : <StudentCourses name={user.displayName} />)}
+      {(user) => (user.role === "INSTRUCTOR" ? <InstructorCourses /> : <StudentCourses />)}
     </RequireAuth>
-  );
-}
-
-/** Placeholder until students can enrol (phase 1, step 3). */
-function StudentCourses({ name }: { name: string }) {
-  return (
-    <div className="empty">
-      <h1>Chào {name}</h1>
-      <p>Bạn chưa có khóa học nào. Phần ghi danh bằng mã đang được làm, khi xong sẽ nằm ở trang này.</p>
-    </div>
   );
 }
 
@@ -43,25 +35,11 @@ function InstructorCourses() {
               <Link className="button" href="/courses/new">Tạo khóa học</Link>
             </div>
             <ul className={styles.shelf}>
-              {courses.map((course) => <li key={course.id}><Cover course={course} /></li>)}
+              {courses.map((course) => <li key={course.id}><Cover course={course} href={`/courses/${course.id}`} /></li>)}
             </ul>
           </>
         )
       }
     </Loaded>
-  );
-}
-
-/** A course drawn as an exercise book with its name label. */
-function Cover({ course }: { course: CourseSummary }) {
-  return (
-    <Link className={styles.cover} data-status={course.status} href={`/courses/${course.id}`}>
-      <span className={styles.label}>
-        <span className={styles.title}>{course.title}</span>
-        <span className={styles.line}>Bắt đầu {formatDay(course.startDate)}</span>
-        <span className={styles.line}>{course.totalWeeks} tuần, {course.lessonCount} bài học</span>
-      </span>
-      {course.status === "DRAFT" && <span className={styles.draft}>Nháp</span>}
-    </Link>
   );
 }

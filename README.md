@@ -35,7 +35,8 @@ Vercel chỉ deploy nhánh `main`, cấu hình ở `vercel.json`. Trước khi m
 | `/` | Mọi người |
 | `/login`, `/register` | Mọi người |
 | `/register/instructor?token=...` | Giảng viên có link mời |
-| `/courses` | Sinh viên, giảng viên. Đang là trang tạm |
+| `/courses` | Sinh viên (nhập mã, xem khóa đã vào), giảng viên (xem và tạo khóa) |
+| `/courses/new`, `/courses/[id]`, `/courses/[id]/edit`, `/lessons/[id]/edit` | Giảng viên |
 | `/admin/invites` | Quản trị viên |
 
 ## Kiểm tra trước khi push

@@ -12,6 +12,8 @@ export type CourseSummary = {
   lessonCount: number;
 };
 
+export type Enrollment = { course: CourseSummary; alreadyEnrolled: boolean };
+
 export type LessonOutline = { id: string; weekNo: number; position: number; title: string };
 
 export type Week = { weekNo: number; opensOn: string; lessons: LessonOutline[] };
