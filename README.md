@@ -18,6 +18,8 @@ Mở http://localhost:3000. Muốn đổi cấu hình thì chép `.env.example` 
 | `BACKEND_URL` | Địa chỉ backend, không có dấu `/` ở cuối. `npm run dev` mặc định dùng `http://localhost:8080`. `npm run build` bắt buộc phải có biến này; trên Vercel đặt trong Settings → Environment Variables |
 | `NEXT_PUBLIC_ADMIN_EMAIL` | Email quản trị viên, hiện cho giảng viên chưa có link mời. Bỏ trống thì không hiện địa chỉ |
 
+Vercel chỉ deploy nhánh `main`, cấu hình ở `vercel.json`. Trước khi merge hãy tự chạy `npm run typecheck` và `npm run build`.
+
 ## Gọi API
 
 - Trình duyệt chỉ gọi `/api/...` trên chính trang này. `next.config.ts` chuyển tiếp sang backend, nên cookie đăng nhập dùng được mà không cần CORS.
