@@ -16,7 +16,7 @@ export type Enrollment = { course: CourseSummary; alreadyEnrolled: boolean };
 
 export type LessonOutline = { id: string; weekNo: number; position: number; title: string };
 
-export type Week = { weekNo: number; opensOn: string; lessons: LessonOutline[] };
+export type Week = { weekNo: number; opensOn: string; open: boolean; lessons: LessonOutline[] };
 
 export type Course = {
   id: string;
@@ -25,6 +25,7 @@ export type Course = {
   startDate: string;
   totalWeeks: number;
   status: CourseStatus;
+  /** Null in a draft and for students. */
   joinCode: string | null;
   weeks: Week[];
 };
