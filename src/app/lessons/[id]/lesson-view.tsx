@@ -49,7 +49,15 @@ function Reader({ lesson, course, onChange }: { lesson: Lesson; course: Course; 
         ) : (
           <p className="note">Bài này chưa có nội dung.</p>
         )}
-        <CompleteLesson id={lesson.id} completed={course.completedLessonIds.includes(lesson.id)} onChange={onChange} />
+        {lesson.video ? (
+          <p className={`note ${styles.complete}`}>Bài này có video. Phần xem video sẽ sớm có ở đây.</p>
+        ) : (
+          <CompleteLesson
+            id={lesson.id}
+            completed={course.completedLessonIds.includes(lesson.id)}
+            onChange={onChange}
+          />
+        )}
       </article>
       <nav className={styles.turn} aria-label="Chuyển bài">
         {previous && (

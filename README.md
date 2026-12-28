@@ -38,7 +38,7 @@ Vercel chỉ deploy nhánh `main`, cấu hình ở `vercel.json`. Trước khi m
 | `/courses` | Sinh viên (nhập mã, xem khóa đã vào), giảng viên (xem và tạo khóa) |
 | `/courses/[id]` | Giảng viên (soạn khóa), sinh viên đã ghi danh (xem bài theo tuần) |
 | `/lessons/[id]` | Sinh viên đã ghi danh, khi tuần đã mở |
-| `/courses/new`, `/courses/[id]/edit`, `/lessons/[id]/edit` | Giảng viên |
+| `/courses/new`, `/courses/[id]/edit`, `/lessons/[id]/edit` | Giảng viên. Trang soạn bài có phần tải video, trình duyệt gửi thẳng lên R2 nên bucket phải có CORS (xem `DEPLOY.md` của backend) |
 | `/admin/invites` | Quản trị viên |
 
 ## Kiểm tra trước khi push
