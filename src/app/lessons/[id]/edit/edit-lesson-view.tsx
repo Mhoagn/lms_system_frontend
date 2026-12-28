@@ -11,6 +11,7 @@ import { api } from "@/lib/api";
 import { coursePath, lessonPath, type Course, type Lesson } from "@/lib/courses";
 import { messageOf, useApi } from "@/lib/use-api";
 import styles from "./edit-lesson.module.css";
+import { LessonVideo } from "./lesson-video";
 
 export function EditLessonView({ id }: { id: string }) {
   return <RequireAuth roles={["INSTRUCTOR"]}>{() => <LoadLesson id={id} />}</RequireAuth>;
@@ -27,6 +28,7 @@ function LoadCourse({ lesson }: { lesson: Lesson }) {
 }
 
 const LEAVE_QUESTION = "Bài này có thay đổi chưa lưu. Rời trang và bỏ các thay đổi đó?";
+const LEAVE_UPLOAD_QUESTION = "Video đang tải lên. Rời trang và bỏ dở?";
 
 function Editor({ lesson, course }: { lesson: Lesson; course: Course }) {
   const router = useRouter();
@@ -35,9 +37,10 @@ function Editor({ lesson, course }: { lesson: Lesson; course: Course }) {
   const [view, setView] = useState<"write" | "preview">("write");
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
-    if (!dirty) {
+    if (!dirty && !uploading) {
       return;
     }
     // Closing or reloading the tab.
@@ -46,7 +49,8 @@ function Editor({ lesson, course }: { lesson: Lesson; course: Course }) {
     const ask = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       const opensHere = !event.ctrlKey && !event.metaKey && !event.shiftKey;
-      if (link && opensHere && link.origin === location.origin && !window.confirm(LEAVE_QUESTION)) {
+      const question = uploading ? LEAVE_UPLOAD_QUESTION : LEAVE_QUESTION;
+      if (link && opensHere && link.origin === location.origin && !window.confirm(question)) {
         event.preventDefault();
         event.stopPropagation();
       }
@@ -57,7 +61,7 @@ function Editor({ lesson, course }: { lesson: Lesson; course: Course }) {
       window.removeEventListener("beforeunload", warn);
       document.removeEventListener("click", ask, true);
     };
-  }, [dirty]);
+  }, [dirty, uploading]);
 
   function changed() {
     setDirty(true);
@@ -120,6 +124,13 @@ function Editor({ lesson, course }: { lesson: Lesson; course: Course }) {
             ))}
           </Select>
         </div>
+
+        <LessonVideo
+          lessonId={lesson.id}
+          initial={lesson.video ?? null}
+          published={course.status === "PUBLISHED"}
+          onBusy={setUploading}
+        />
 
         <div className={styles.switch} role="group" aria-label="Cách xem nội dung">
           <button type="button" aria-pressed={view === "write"} onClick={() => setView("write")}>
