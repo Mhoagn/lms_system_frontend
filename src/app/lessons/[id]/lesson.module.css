@@ -15,6 +15,24 @@
   overflow-wrap: anywhere;
 }
 
+.complete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 36px;
+}
+.done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.done:empty {
+  margin-right: -12px;
+}
+
 .turn {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

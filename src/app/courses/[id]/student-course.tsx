@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Loaded } from "@/components/loaded";
+import { Tick } from "@/components/tick";
 import { coursePath, formatDay, type Course, type Week } from "@/lib/courses";
 import { useApi } from "@/lib/use-api";
 import styles from "./course.module.css";
@@ -20,6 +21,7 @@ export function StudentCourse({ id }: { id: string }) {
             {course.totalWeeks} tuần, bắt đầu {formatDay(course.startDate)}
           </p>
           {course.description && <p className={styles.description}>{course.description}</p>}
+          <Progress course={course} />
           <ol className={styles.book}>
             {course.weeks.map((week) => (
               <li key={week.weekNo} className={styles.week}>
@@ -28,7 +30,7 @@ export function StudentCourse({ id }: { id: string }) {
                   <p>{week.open ? "đã mở" : `mở ${formatDay(week.opensOn)}`}</p>
                 </div>
                 <div className={styles.lines}>
-                  <Lessons week={week} />
+                  <Lessons week={week} completed={course.completedLessonIds} />
                 </div>
               </li>
             ))}
@@ -39,8 +41,22 @@ export function StudentCourse({ id }: { id: string }) {
   );
 }
 
+/** Counts every lesson of the course, also those of later weeks. */
+function Progress({ course }: { course: Course }) {
+  const total = course.weeks.reduce((sum, week) => sum + week.lessons.length, 0);
+  const done = course.completedLessonIds.length;
+  return (
+    <div className={styles.progress}>
+      <p id="progress">
+        Đã học {done}/{total} bài
+      </p>
+      <progress value={done} max={total} aria-labelledby="progress" />
+    </div>
+  );
+}
+
 /** Lessons of a later week are only names. The backend refuses to send their content. */
-function Lessons({ week }: { week: Week }) {
+function Lessons({ week, completed }: { week: Week; completed: string[] }) {
   if (week.lessons.length === 0) {
     return <p className={styles.nothing}>Chưa có bài học.</p>;
   }
@@ -58,6 +74,7 @@ function Lessons({ week }: { week: Week }) {
               {lesson.title}
             </span>
           )}
+          {completed.includes(lesson.id) && <Tick label="Đã học" />}
         </li>
       ))}
     </ol>
