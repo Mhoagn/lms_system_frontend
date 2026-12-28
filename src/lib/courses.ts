@@ -10,6 +10,8 @@ export type CourseSummary = {
   totalWeeks: number;
   status: CourseStatus;
   lessonCount: number;
+  /** Only in a student's list. */
+  completedCount: number | null;
 };
 
 export type Enrollment = { course: CourseSummary; alreadyEnrolled: boolean };
@@ -28,12 +30,15 @@ export type Course = {
   /** Null in a draft and for students. */
   joinCode: string | null;
   weeks: Week[];
+  /** Those of the student who is signed in. Empty for an instructor. */
+  completedLessonIds: string[];
 };
 
 export type Lesson = LessonOutline & { courseId: string; content: string; updatedAt: string };
 
 export const coursePath = (id: string) => `/api/courses/${encodeURIComponent(id)}`;
 export const lessonPath = (id: string) => `/api/lessons/${encodeURIComponent(id)}`;
+export const completionPath = (id: string) => `${lessonPath(id)}/completion`;
 
 /** "2027-01-04" to "04/01/2027". Cuts the text, because a Date could shift the day in another time zone. */
 export function formatDay(day: string): string {

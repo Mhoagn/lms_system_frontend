@@ -6,6 +6,7 @@ import { Markdown } from "@/components/markdown";
 import { RequireAuth } from "@/components/require-auth";
 import { coursePath, formatDay, lessonPath, type Course, type Lesson } from "@/lib/courses";
 import { useApi } from "@/lib/use-api";
+import { CompleteLesson } from "./complete-lesson";
 import styles from "./lesson.module.css";
 
 export function LessonView({ id }: { id: string }) {
@@ -19,10 +20,14 @@ function LoadLesson({ id }: { id: string }) {
 
 function LoadCourse({ lesson }: { lesson: Lesson }) {
   const request = useApi<Course>(coursePath(lesson.courseId));
-  return <Loaded request={request}>{(course) => <Reader lesson={lesson} course={course} />}</Loaded>;
+  return (
+    <Loaded request={request}>
+      {(course) => <Reader lesson={lesson} course={course} onChange={request.reload} />}
+    </Loaded>
+  );
 }
 
-function Reader({ lesson, course }: { lesson: Lesson; course: Course }) {
+function Reader({ lesson, course, onChange }: { lesson: Lesson; course: Course; onChange: () => Promise<void> }) {
   // One list across all weeks, so the last lesson of a week leads to the first one of the next.
   const all = course.weeks.flatMap((week) =>
     week.lessons.map((item) => ({ ...item, open: week.open, opensOn: week.opensOn })),
@@ -44,6 +49,7 @@ function Reader({ lesson, course }: { lesson: Lesson; course: Course }) {
         ) : (
           <p className="note">Bài này chưa có nội dung.</p>
         )}
+        <CompleteLesson id={lesson.id} completed={course.completedLessonIds.includes(lesson.id)} onChange={onChange} />
       </article>
       <nav className={styles.turn} aria-label="Chuyển bài">
         {previous && (

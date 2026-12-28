@@ -238,6 +238,17 @@ a {
   color: #8f1327;
 }
 
+.tick {
+  flex: none;
+}
+.tick path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .back {
   display: inline-block;
   margin-bottom: 14px;

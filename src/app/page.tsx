@@ -16,7 +16,7 @@ export default function HomePage() {
               <span>Học theo từng tuần,</span> <span>biết rõ mình đang ở đâu.</span>
             </h1>
             <div className={styles.lead}>
-              <p>Bài học và video mở dần theo lịch của lớp. Học xong bài nào, đánh dấu bài đó.</p>
+              <p>Bài học và video mở dần theo lịch của lớp. Học tới đâu, tiến độ hiện tới đó.</p>
               <StartLink />
             </div>
           </div>
