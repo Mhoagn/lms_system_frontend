@@ -10,10 +10,21 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default async function RegisterInstructorPage({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
+export default async function RegisterInstructorPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ token?: string | string[] }>;
+}) {
   const { token } = await searchParams;
   return (
-    <AuthPage title="Tạo tài khoản giảng viên" footer={<p>Đã có tài khoản? <Link href="/login">Đăng nhập</Link></p>}>
+    <AuthPage
+      title="Tạo tài khoản giảng viên"
+      footer={
+        <p>
+          Đã có tài khoản? <Link href="/login">Đăng nhập</Link>
+        </p>
+      }
+    >
       <InstructorForm token={typeof token === "string" ? token : ""} />
     </AuthPage>
   );

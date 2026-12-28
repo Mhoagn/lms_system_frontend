@@ -24,18 +24,26 @@ function LoadCourse({ lesson }: { lesson: Lesson }) {
 
 function Reader({ lesson, course }: { lesson: Lesson; course: Course }) {
   // One list across all weeks, so the last lesson of a week leads to the first one of the next.
-  const all = course.weeks.flatMap((week) => week.lessons.map((item) => ({ ...item, open: week.open, opensOn: week.opensOn })));
+  const all = course.weeks.flatMap((week) =>
+    week.lessons.map((item) => ({ ...item, open: week.open, opensOn: week.opensOn })),
+  );
   const index = all.findIndex((item) => item.id === lesson.id);
   const previous = all[index - 1];
   const next = all[index + 1];
 
   return (
     <>
-      <Link className="back" href={`/courses/${course.id}`}>{course.title}</Link>
+      <Link className="back" href={`/courses/${course.id}`}>
+        {course.title}
+      </Link>
       <article className={styles.sheet}>
         <p className={styles.week}>Tuần {lesson.weekNo}</p>
         <h1 className={styles.title}>{lesson.title}</h1>
-        {lesson.content.trim() ? <Markdown>{lesson.content}</Markdown> : <p className="note">Bài này chưa có nội dung.</p>}
+        {lesson.content.trim() ? (
+          <Markdown>{lesson.content}</Markdown>
+        ) : (
+          <p className="note">Bài này chưa có nội dung.</p>
+        )}
       </article>
       <nav className={styles.turn} aria-label="Chuyển bài">
         {previous && (

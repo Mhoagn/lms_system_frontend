@@ -9,7 +9,9 @@ export default function NotFound() {
         <div className="empty">
           <h1>Không có trang này</h1>
           <p>Địa chỉ có thể bị gõ sai hoặc trang đã được chuyển đi.</p>
-          <Link className="button" href="/">Về trang chủ</Link>
+          <Link className="button" href="/">
+            Về trang chủ
+          </Link>
         </div>
       </main>
     </>

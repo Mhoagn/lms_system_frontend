@@ -1,0 +1,6 @@
+# Written by tools
+package-lock.json
+next-env.d.ts
+
+# Prettier would realign every table
+*.md

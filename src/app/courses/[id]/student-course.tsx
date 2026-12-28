@@ -12,9 +12,13 @@ export function StudentCourse({ id }: { id: string }) {
     <Loaded request={request}>
       {(course) => (
         <>
-          <Link className="back" href="/courses">Khóa học của tôi</Link>
+          <Link className="back" href="/courses">
+            Khóa học của tôi
+          </Link>
           <h1 className={styles.title}>{course.title}</h1>
-          <p className={styles.facts}>{course.totalWeeks} tuần, bắt đầu {formatDay(course.startDate)}</p>
+          <p className={styles.facts}>
+            {course.totalWeeks} tuần, bắt đầu {formatDay(course.startDate)}
+          </p>
           {course.description && <p className={styles.description}>{course.description}</p>}
           <ol className={styles.book}>
             {course.weeks.map((week) => (
@@ -23,7 +27,9 @@ export function StudentCourse({ id }: { id: string }) {
                   <h2>Tuần {week.weekNo}</h2>
                   <p>{week.open ? "đã mở" : `mở ${formatDay(week.opensOn)}`}</p>
                 </div>
-                <div className={styles.lines}><Lessons week={week} /></div>
+                <div className={styles.lines}>
+                  <Lessons week={week} />
+                </div>
               </li>
             ))}
           </ol>

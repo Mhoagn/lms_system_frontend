@@ -21,7 +21,11 @@ export function StudentCourses() {
             <p className={styles.none}>Bạn chưa vào khóa học nào. Nhập mã giảng viên gửi để bắt đầu.</p>
           ) : (
             <ul className={styles.shelf}>
-              {courses.map((course) => <li key={course.id}><Cover course={course} /></li>)}
+              {courses.map((course) => (
+                <li key={course.id}>
+                  <Cover course={course} />
+                </li>
+              ))}
             </ul>
           )}
         </>
@@ -45,7 +49,10 @@ function JoinCourse({ onJoined }: { onJoined: () => Promise<void> }) {
         setDone("");
         void submit(
           async ({ joinCode }) => {
-            const { course, alreadyEnrolled } = await api<Enrollment>("/api/enrollments", { method: "POST", body: { joinCode } });
+            const { course, alreadyEnrolled } = await api<Enrollment>("/api/enrollments", {
+              method: "POST",
+              body: { joinCode },
+            });
             form.current?.reset();
             await onJoined();
             setDone(alreadyEnrolled ? `Bạn đã ở trong khóa ${course.title} rồi.` : `Bạn đã vào khóa ${course.title}.`);
@@ -55,12 +62,26 @@ function JoinCourse({ onJoined }: { onJoined: () => Promise<void> }) {
       }}
     >
       <div className={styles.joinRow}>
-        <Field label="Mã ghi danh" name="joinCode" className={styles.code} maxLength={50} autoComplete="off" autoCapitalize="none"
-          autoCorrect="off" spellCheck={false} error={fields.joinCode} hint="Mã có 8 ký tự, phân biệt chữ hoa và chữ thường." />
-        <button className="button" type="submit" disabled={pending}>{pending ? "Đang vào…" : "Vào khóa học"}</button>
+        <Field
+          label="Mã ghi danh"
+          name="joinCode"
+          className={styles.code}
+          maxLength={50}
+          autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          error={fields.joinCode}
+          hint="Mã có 8 ký tự, phân biệt chữ hoa và chữ thường."
+        />
+        <button className="button" type="submit" disabled={pending}>
+          {pending ? "Đang vào…" : "Vào khóa học"}
+        </button>
       </div>
       <FormMessage>{message}</FormMessage>
-      <p className={styles.joined} role="status">{done}</p>
+      <p className={styles.joined} role="status">
+        {done}
+      </p>
     </form>
   );
 }

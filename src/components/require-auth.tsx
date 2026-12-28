@@ -32,7 +32,9 @@ export function RequireAuth({ roles, children }: { roles: Role[]; children: (use
       <div className="empty">
         <h1>Trang này không dành cho tài khoản của bạn</h1>
         <p>Bạn đang đăng nhập bằng {auth.user.email}.</p>
-        <Link className="button" href={homeFor(auth.user.role)}>Về trang của tôi</Link>
+        <Link className="button" href={homeFor(auth.user.role)}>
+          Về trang của tôi
+        </Link>
       </div>
     );
   } else if (auth.status === "unreachable") {
@@ -40,11 +42,17 @@ export function RequireAuth({ roles, children }: { roles: Role[]; children: (use
       <div className="empty" role="alert">
         <h1>Không kết nối được máy chủ</h1>
         <p>Máy chủ có thể đang khởi động lại. Hãy thử lại sau ít phút.</p>
-        <button className="button" type="button" onClick={() => void auth.reload()}>Thử lại</button>
+        <button className="button" type="button" onClick={() => void auth.reload()}>
+          Thử lại
+        </button>
       </div>
     );
   } else {
-    content = <p className="loading" role="status">Đang mở trang…</p>;
+    content = (
+      <p className="loading" role="status">
+        Đang mở trang…
+      </p>
+    );
   }
 
   return (

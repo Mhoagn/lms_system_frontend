@@ -15,7 +15,8 @@ const STATUS: Record<Invite["status"], string> = {
 };
 const date = new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
 
-const messageOf = (error: unknown) => (error instanceof ApiError ? error.message : "Có lỗi ngoài dự kiến. Hãy tải lại trang.");
+const messageOf = (error: unknown) =>
+  error instanceof ApiError ? error.message : "Có lỗi ngoài dự kiến. Hãy tải lại trang.";
 
 export function InvitesView() {
   return <RequireAuth roles={["ADMIN"]}>{() => <Invites />}</RequireAuth>;
@@ -63,10 +64,22 @@ function Invites() {
           );
         }}
       >
-        <Field label="Email giảng viên" name="email" type="email" autoComplete="off" autoCapitalize="none" spellCheck={false}
-          maxLength={254} error={fields.email} />
-        <button className="button" type="submit" disabled={pending}>{pending ? "Đang tạo…" : "Tạo link mời"}</button>
-        <div className={styles.formMessage}><FormMessage>{message}</FormMessage></div>
+        <Field
+          label="Email giảng viên"
+          name="email"
+          type="email"
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          maxLength={254}
+          error={fields.email}
+        />
+        <button className="button" type="submit" disabled={pending}>
+          {pending ? "Đang tạo…" : "Tạo link mời"}
+        </button>
+        <div className={styles.formMessage}>
+          <FormMessage>{message}</FormMessage>
+        </div>
       </form>
 
       <div role="status">{created && <NewLink key={created.id} invite={created} />}</div>
@@ -75,7 +88,9 @@ function Invites() {
       {loadError ? (
         <div className="empty" role="alert">
           <p className="form-message">{loadError}</p>
-          <button className="button outline" type="button" onClick={() => void load()}>Tải lại danh sách</button>
+          <button className="button outline" type="button" onClick={() => void load()}>
+            Tải lại danh sách
+          </button>
         </div>
       ) : !invites ? (
         <p className="loading">Đang tải danh sách…</p>
@@ -115,12 +130,26 @@ function NewLink({ invite }: { invite: CreatedInvite }) {
 
   return (
     <section className={styles.created} aria-label="Link mời vừa tạo">
-      <p><strong>Đã tạo link cho {invite.email}.</strong> Hãy sao chép ngay, vì tải lại trang là không xem lại được.</p>
+      <p>
+        <strong>Đã tạo link cho {invite.email}.</strong> Hãy sao chép ngay, vì tải lại trang là không xem lại được.
+      </p>
       <div className={styles.copy}>
-        <div className="control"><input ref={link} readOnly value={invite.link} aria-label="Link mời" onFocus={(event) => event.target.select()} /></div>
-        <button className="button" type="button" onClick={() => void copy()}>{copied === "yes" ? "Đã sao chép" : "Sao chép link"}</button>
+        <div className="control">
+          <input
+            ref={link}
+            readOnly
+            value={invite.link}
+            aria-label="Link mời"
+            onFocus={(event) => event.target.select()}
+          />
+        </div>
+        <button className="button" type="button" onClick={() => void copy()}>
+          {copied === "yes" ? "Đã sao chép" : "Sao chép link"}
+        </button>
       </div>
-      {copied === "failed" && <p className="note error">Trình duyệt không cho sao chép tự động. Link đã được bôi đen, hãy nhấn Ctrl+C.</p>}
+      {copied === "failed" && (
+        <p className="note error">Trình duyệt không cho sao chép tự động. Link đã được bôi đen, hãy nhấn Ctrl+C.</p>
+      )}
       <p className="note">Chỉ gửi riêng cho đúng người. Ai có link này đều tạo được tài khoản giảng viên.</p>
     </section>
   );
@@ -145,29 +174,54 @@ function InviteRow({ invite, onRevoked }: { invite: Invite; onRevoked: () => Pro
     }
   }
 
-  const when = invite.status === "ACCEPTED" && invite.acceptedAt
-    ? `Đăng ký lúc ${date.format(new Date(invite.acceptedAt))}`
-    : invite.status === "PENDING"
-      ? `Dùng được đến ${date.format(new Date(invite.expiresAt))}`
-      : `Mời lúc ${date.format(new Date(invite.createdAt))}`;
+  const when =
+    invite.status === "ACCEPTED" && invite.acceptedAt
+      ? `Đăng ký lúc ${date.format(new Date(invite.acceptedAt))}`
+      : invite.status === "PENDING"
+        ? `Dùng được đến ${date.format(new Date(invite.expiresAt))}`
+        : `Mời lúc ${date.format(new Date(invite.createdAt))}`;
 
   return (
     <li className={styles.row}>
       <div className={styles.who}>
         <span className={styles.email}>{invite.email}</span>
         <span className="note">{when}</span>
-        {error && <span className="note error" role="alert">{error}</span>}
+        {error && (
+          <span className="note error" role="alert">
+            {error}
+          </span>
+        )}
       </div>
-      <span className={styles.status} data-status={invite.status}>{STATUS[invite.status]}</span>
+      <span className={styles.status} data-status={invite.status}>
+        {STATUS[invite.status]}
+      </span>
       <div className={styles.actions}>
-        {invite.status === "PENDING" && (asking ? (
-          <>
-            <button className="button danger small" type="button" disabled={busy} onClick={() => void revoke()}>{busy ? "Đang hủy…" : "Hủy lời mời"}</button>
-            <button className="button quiet small" type="button" disabled={busy} autoFocus onClick={() => setAsking(false)}>Giữ lại</button>
-          </>
-        ) : (
-          <button className="button outline small" type="button" aria-label={`Hủy lời mời của ${invite.email}`} onClick={() => setAsking(true)}>Hủy</button>
-        ))}
+        {invite.status === "PENDING" &&
+          (asking ? (
+            <>
+              <button className="button danger small" type="button" disabled={busy} onClick={() => void revoke()}>
+                {busy ? "Đang hủy…" : "Hủy lời mời"}
+              </button>
+              <button
+                className="button quiet small"
+                type="button"
+                disabled={busy}
+                autoFocus
+                onClick={() => setAsking(false)}
+              >
+                Giữ lại
+              </button>
+            </>
+          ) : (
+            <button
+              className="button outline small"
+              type="button"
+              aria-label={`Hủy lời mời của ${invite.email}`}
+              onClick={() => setAsking(true)}
+            >
+              Hủy
+            </button>
+          ))}
       </div>
     </li>
   );

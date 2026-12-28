@@ -66,7 +66,9 @@ function Editor({ lesson, course }: { lesson: Lesson; course: Course }) {
 
   return (
     <>
-      <Link className="back" href={`/courses/${course.id}`}>{course.title}</Link>
+      <Link className="back" href={`/courses/${course.id}`}>
+        {course.title}
+      </Link>
       <h1>Soạn bài</h1>
       <form
         ref={form}
@@ -87,7 +89,10 @@ function Editor({ lesson, course }: { lesson: Lesson; course: Course }) {
               // Anything typed while this request runs marks the lesson as changed again.
               setDirty(false);
               try {
-                await api(lessonPath(lesson.id), { method: "PUT", body: { title, weekNo: Number(weekNo), content: text } });
+                await api(lessonPath(lesson.id), {
+                  method: "PUT",
+                  body: { title, weekNo: Number(weekNo), content: text },
+                });
                 setSaved(true);
               } catch (error) {
                 setDirty(true);
@@ -99,34 +104,65 @@ function Editor({ lesson, course }: { lesson: Lesson; course: Course }) {
         }}
       >
         <div className={styles.basics}>
-          <Field label="Tên bài học" name="title" maxLength={200} defaultValue={lesson.title} autoComplete="off" error={fields.title} />
+          <Field
+            label="Tên bài học"
+            name="title"
+            maxLength={200}
+            defaultValue={lesson.title}
+            autoComplete="off"
+            error={fields.title}
+          />
           <Select label="Tuần" name="weekNo" defaultValue={lesson.weekNo} error={fields.weekNo}>
-            {course.weeks.map(({ weekNo }) => <option key={weekNo} value={weekNo}>Tuần {weekNo}</option>)}
+            {course.weeks.map(({ weekNo }) => (
+              <option key={weekNo} value={weekNo}>
+                Tuần {weekNo}
+              </option>
+            ))}
           </Select>
         </div>
 
         <div className={styles.switch} role="group" aria-label="Cách xem nội dung">
-          <button type="button" aria-pressed={view === "write"} onClick={() => setView("write")}>Soạn</button>
-          <button type="button" aria-pressed={view === "preview"} onClick={() => setView("preview")}>Xem trước</button>
+          <button type="button" aria-pressed={view === "write"} onClick={() => setView("write")}>
+            Soạn
+          </button>
+          <button type="button" aria-pressed={view === "preview"} onClick={() => setView("preview")}>
+            Xem trước
+          </button>
         </div>
         <div className={styles.panes} data-view={view}>
           <div className={styles.write}>
-            <TextArea label="Nội dung" name="content" rows={20} maxLength={100000} value={content} spellCheck={false}
-              onChange={(event) => setContent(event.target.value)} error={fields.content}
-              hint="Viết bằng Markdown: # tiêu đề, **chữ đậm**, - gạch đầu dòng, ``` cho đoạn code." />
+            <TextArea
+              label="Nội dung"
+              name="content"
+              rows={20}
+              maxLength={100000}
+              value={content}
+              spellCheck={false}
+              onChange={(event) => setContent(event.target.value)}
+              error={fields.content}
+              hint="Viết bằng Markdown: # tiêu đề, **chữ đậm**, - gạch đầu dòng, ``` cho đoạn code."
+            />
           </div>
           <section className={styles.preview} aria-label="Xem trước">
             <p className={styles.previewLabel}>Xem trước</p>
             <div className={styles.sheet}>
-              {content.trim() ? <Markdown>{content}</Markdown> : <p className="note">Nội dung sẽ hiện ở đây như sinh viên nhìn thấy.</p>}
+              {content.trim() ? (
+                <Markdown>{content}</Markdown>
+              ) : (
+                <p className="note">Nội dung sẽ hiện ở đây như sinh viên nhìn thấy.</p>
+              )}
             </div>
           </section>
         </div>
 
         <FormMessage>{message}</FormMessage>
         <div className={styles.actions}>
-          <button className="button" type="submit" disabled={pending}>{pending ? "Đang lưu…" : "Lưu bài"}</button>
-          <p className="note" role="status">{pending ? "" : dirty ? "Có thay đổi chưa lưu." : saved ? "Đã lưu." : ""}</p>
+          <button className="button" type="submit" disabled={pending}>
+            {pending ? "Đang lưu…" : "Lưu bài"}
+          </button>
+          <p className="note" role="status">
+            {pending ? "" : dirty ? "Có thay đổi chưa lưu." : saved ? "Đã lưu." : ""}
+          </p>
         </div>
       </form>
 
@@ -166,11 +202,23 @@ function DeleteLesson({ id, onDeleted }: { id: string; onDeleted: () => void }) 
       {asking ? (
         <>
           <p>Xóa bài này? Không lấy lại được.</p>
-          <button className="button danger small" type="button" disabled={busy} onClick={() => void remove()}>{busy ? "Đang xóa…" : "Xóa bài"}</button>
-          <button className="button quiet small" type="button" disabled={busy} autoFocus onClick={() => setAsking(false)}>Giữ lại</button>
+          <button className="button danger small" type="button" disabled={busy} onClick={() => void remove()}>
+            {busy ? "Đang xóa…" : "Xóa bài"}
+          </button>
+          <button
+            className="button quiet small"
+            type="button"
+            disabled={busy}
+            autoFocus
+            onClick={() => setAsking(false)}
+          >
+            Giữ lại
+          </button>
         </>
       ) : (
-        <button className="button danger small" type="button" onClick={() => setAsking(true)}>Xóa bài này</button>
+        <button className="button danger small" type="button" onClick={() => setAsking(true)}>
+          Xóa bài này
+        </button>
       )}
       <FormMessage>{error}</FormMessage>
     </div>
