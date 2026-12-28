@@ -14,7 +14,15 @@ export function PublishCourse({ course, onChange }: { course: Course; onChange: 
   return <Panel key={String(hasLessons)} course={course} hasLessons={hasLessons} onChange={onChange} />;
 }
 
-function Panel({ course, hasLessons, onChange }: { course: Course; hasLessons: boolean; onChange: () => Promise<void> }) {
+function Panel({
+  course,
+  hasLessons,
+  onChange,
+}: {
+  course: Course;
+  hasLessons: boolean;
+  onChange: () => Promise<void>;
+}) {
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -46,18 +54,32 @@ function Panel({ course, hasLessons, onChange }: { course: Course; hasLessons: b
         <p className="note">Thêm ít nhất một bài học thì mới mở khóa được.</p>
       ) : asking ? (
         <div className={styles.confirm} role="group" aria-label="Xác nhận mở khóa học">
-          <p><strong>Mở khóa học này?</strong> Tuần 1 sẽ mở vào ngày {formatDay(course.startDate)}.</p>
           <p>
-            Mở rồi thì không quay lại bản nháp được, không đổi được ngày bắt đầu và số tuần, cũng không xóa được bài học.
-            Bạn vẫn sửa được nội dung và thêm bài mới.
+            <strong>Mở khóa học này?</strong> Tuần 1 sẽ mở vào ngày {formatDay(course.startDate)}.
+          </p>
+          <p>
+            Mở rồi thì không quay lại bản nháp được, không đổi được ngày bắt đầu và số tuần, cũng không xóa được bài
+            học. Bạn vẫn sửa được nội dung và thêm bài mới.
           </p>
           <div className={styles.confirmActions}>
-            <button className="button small" type="button" disabled={busy} onClick={() => void publish()}>{busy ? "Đang mở…" : "Mở khóa học"}</button>
-            <button className="button quiet small" type="button" disabled={busy} autoFocus onClick={() => setAsking(false)}>Để sau</button>
+            <button className="button small" type="button" disabled={busy} onClick={() => void publish()}>
+              {busy ? "Đang mở…" : "Mở khóa học"}
+            </button>
+            <button
+              className="button quiet small"
+              type="button"
+              disabled={busy}
+              autoFocus
+              onClick={() => setAsking(false)}
+            >
+              Để sau
+            </button>
           </div>
         </div>
       ) : (
-        <button className="button" type="button" onClick={() => setAsking(true)}>Mở khóa học</button>
+        <button className="button" type="button" onClick={() => setAsking(true)}>
+          Mở khóa học
+        </button>
       )}
       <FormMessage>{error}</FormMessage>
     </div>
@@ -84,7 +106,9 @@ function JoinCode({ code, takeFocus }: { code: string; takeFocus: boolean }) {
     <section className={styles.join} aria-label="Mã ghi danh">
       <p>Mã ghi danh</p>
       <div className={styles.joinRow}>
-        <code ref={text} className={styles.code}>{code}</code>
+        <code ref={text} className={styles.code}>
+          {code}
+        </code>
         <button className="button outline small" type="button" autoFocus={takeFocus} onClick={() => void copy()}>
           {copied === "yes" ? "Đã sao chép" : "Sao chép mã"}
         </button>

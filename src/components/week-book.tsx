@@ -25,7 +25,8 @@ export function WeekBook() {
           {WEEKS.map((week, index) => (
             <div key={index} className={week.opens ? `${styles.week} ${styles.locked}` : styles.week}>
               <span className={styles.name}>
-                <span className={styles.long}>Tuần </span>{index + 1}
+                <span className={styles.long}>Tuần </span>
+                {index + 1}
                 {index === CURRENT && (
                   <svg className={styles.circle} viewBox="0 0 100 48" preserveAspectRatio="none">
                     <path pathLength="1" d="M58 4C28 1 5 10 4 25c-1 14 22 20 48 19 27-1 45-9 44-22C95 9 70 3 40 7" />

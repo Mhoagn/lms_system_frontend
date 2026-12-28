@@ -26,12 +26,18 @@ function InstructorCourse({ id }: { id: string }) {
     <Loaded request={request}>
       {(course) => (
         <>
-          <Link className="back" href="/courses">Khóa học của tôi</Link>
+          <Link className="back" href="/courses">
+            Khóa học của tôi
+          </Link>
           <div className={styles.head}>
             <h1>{course.title}</h1>
-            <Link className="button outline" href={`/courses/${course.id}/edit`}>Sửa thông tin</Link>
+            <Link className="button outline" href={`/courses/${course.id}/edit`}>
+              Sửa thông tin
+            </Link>
           </div>
-          <p className={styles.facts}>{course.totalWeeks} tuần, bắt đầu {formatDay(course.startDate)}</p>
+          <p className={styles.facts}>
+            {course.totalWeeks} tuần, bắt đầu {formatDay(course.startDate)}
+          </p>
           {course.description && <p className={styles.description}>{course.description}</p>}
           <PublishCourse course={course} onChange={request.reload} />
           <Weeks course={course} onChange={request.reload} />
@@ -65,7 +71,9 @@ function Weeks({ course, onChange }: { course: Course; onChange: () => Promise<v
 
   return (
     <>
-      <p className={styles.spoken} role="status">{status}</p>
+      <p className={styles.spoken} role="status">
+        {status}
+      </p>
       <FormMessage>{problem}</FormMessage>
       <ol className={styles.book}>
         {course.weeks.map((week) => (
@@ -82,10 +90,18 @@ function Weeks({ course, onChange }: { course: Course; onChange: () => Promise<v
                       <Link href={`/lessons/${lesson.id}/edit`}>{lesson.title}</Link>
                       {week.lessons.length > 1 && (
                         <span className={styles.arrows}>
-                          <Arrow label={`Đưa ${lesson.title} lên`} path="m6 14 6-6 6 6" off={index === 0}
-                            onClick={() => void move(lesson, lesson.position - 1)} />
-                          <Arrow label={`Đưa ${lesson.title} xuống`} path="m6 10 6 6 6-6" off={index === week.lessons.length - 1}
-                            onClick={() => void move(lesson, lesson.position + 1)} />
+                          <Arrow
+                            label={`Đưa ${lesson.title} lên`}
+                            path="m6 14 6-6 6 6"
+                            off={index === 0}
+                            onClick={() => void move(lesson, lesson.position - 1)}
+                          />
+                          <Arrow
+                            label={`Đưa ${lesson.title} xuống`}
+                            path="m6 10 6 6 6-6"
+                            off={index === week.lessons.length - 1}
+                            onClick={() => void move(lesson, lesson.position + 1)}
+                          />
                         </span>
                       )}
                     </li>
@@ -104,8 +120,16 @@ function Weeks({ course, onChange }: { course: Course; onChange: () => Promise<v
 /** Uses aria-disabled, because a disabled button would lose the keyboard focus when a lesson reaches the end. */
 function Arrow({ label, path, off, onClick }: { label: string; path: string; off: boolean; onClick: () => void }) {
   return (
-    <button type="button" aria-label={label} title={label} aria-disabled={off || undefined} onClick={off ? undefined : onClick}>
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={path} /></svg>
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      aria-disabled={off || undefined}
+      onClick={off ? undefined : onClick}
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d={path} />
+      </svg>
     </button>
   );
 }
@@ -146,10 +170,21 @@ function AddLesson({ courseId, weekNo, onAdded }: { courseId: string; weekNo: nu
         );
       }}
     >
-      <Field label={`Tên bài mới, tuần ${weekNo}`} name="title" maxLength={200} autoComplete="off" autoFocus error={fields.title} />
+      <Field
+        label={`Tên bài mới, tuần ${weekNo}`}
+        name="title"
+        maxLength={200}
+        autoComplete="off"
+        autoFocus
+        error={fields.title}
+      />
       <div className={styles.addActions}>
-        <button className="button small" type="submit" disabled={pending}>{pending ? "Đang thêm…" : "Thêm bài"}</button>
-        <button className="button quiet small" type="button" onClick={() => setOpen(false)}>Xong</button>
+        <button className="button small" type="submit" disabled={pending}>
+          {pending ? "Đang thêm…" : "Thêm bài"}
+        </button>
+        <button className="button quiet small" type="button" onClick={() => setOpen(false)}>
+          Xong
+        </button>
       </div>
       <FormMessage>{message}</FormMessage>
     </form>

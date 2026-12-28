@@ -5,7 +5,13 @@ export function AdminContact() {
   return (
     <>
       Tài khoản giảng viên cần link mời.{" "}
-      {email ? <>Hãy viết cho quản trị viên qua <a href={`mailto:${email}`}>{email}</a>.</> : "Hãy liên hệ quản trị viên để nhận link."}
+      {email ? (
+        <>
+          Hãy viết cho quản trị viên qua <a href={`mailto:${email}`}>{email}</a>.
+        </>
+      ) : (
+        "Hãy liên hệ quản trị viên để nhận link."
+      )}
     </>
   );
 }

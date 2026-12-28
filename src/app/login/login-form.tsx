@@ -27,18 +27,30 @@ export function LoginForm({ next }: { next: string | null }) {
       onSubmit={(event) => {
         event.preventDefault();
         void submit(
-          async ({ email, password }) => signIn(await api<User>("/api/auth/login", { method: "POST", body: { email, password } })),
-          ({ email, password }) => problems({
-            email: email ? "" : "Email không được để trống.",
-            password: password ? "" : "Mật khẩu không được để trống.",
-          }),
+          async ({ email, password }) =>
+            signIn(await api<User>("/api/auth/login", { method: "POST", body: { email, password } })),
+          ({ email, password }) =>
+            problems({
+              email: email ? "" : "Email không được để trống.",
+              password: password ? "" : "Mật khẩu không được để trống.",
+            }),
         );
       }}
     >
       <FormMessage>{message}</FormMessage>
-      <Field label="Email" name="email" type="email" autoComplete="username" autoCapitalize="none" spellCheck={false} error={fields.email} />
+      <Field
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="username"
+        autoCapitalize="none"
+        spellCheck={false}
+        error={fields.email}
+      />
       <Field label="Mật khẩu" name="password" type="password" autoComplete="current-password" error={fields.password} />
-      <button className="button" type="submit" disabled={pending}>{pending ? "Đang đăng nhập…" : "Đăng nhập"}</button>
+      <button className="button" type="submit" disabled={pending}>
+        {pending ? "Đang đăng nhập…" : "Đăng nhập"}
+      </button>
     </form>
   );
 }

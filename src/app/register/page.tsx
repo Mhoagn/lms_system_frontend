@@ -12,8 +12,12 @@ export default function RegisterPage() {
       title="Tạo tài khoản sinh viên"
       footer={
         <>
-          <p>Đã có tài khoản? <Link href="/login">Đăng nhập</Link></p>
-          <p>Bạn là giảng viên? <AdminContact /></p>
+          <p>
+            Đã có tài khoản? <Link href="/login">Đăng nhập</Link>
+          </p>
+          <p>
+            Bạn là giảng viên? <AdminContact />
+          </p>
         </>
       }
     >

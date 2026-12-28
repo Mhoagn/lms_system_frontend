@@ -9,7 +9,9 @@ export function Cover({ course }: { course: CourseSummary }) {
       <span className={styles.label}>
         <span className={styles.title}>{course.title}</span>
         <span className={styles.line}>Bắt đầu {formatDay(course.startDate)}</span>
-        <span className={styles.line}>{course.totalWeeks} tuần, {course.lessonCount} bài học</span>
+        <span className={styles.line}>
+          {course.totalWeeks} tuần, {course.lessonCount} bài học
+        </span>
       </span>
       {course.status === "DRAFT" && <span className={styles.draft}>Nháp</span>}
     </Link>

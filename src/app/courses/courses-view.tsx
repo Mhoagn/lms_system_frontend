@@ -26,16 +26,24 @@ function InstructorCourses() {
           <div className="empty">
             <h1>Bạn chưa có khóa học nào</h1>
             <p>Tạo khóa đầu tiên rồi xếp bài học vào từng tuần. Khóa mới là bản nháp, sinh viên chưa thấy.</p>
-            <Link className="button" href="/courses/new">Tạo khóa học</Link>
+            <Link className="button" href="/courses/new">
+              Tạo khóa học
+            </Link>
           </div>
         ) : (
           <>
             <div className={styles.top}>
               <h1>Khóa học của tôi</h1>
-              <Link className="button" href="/courses/new">Tạo khóa học</Link>
+              <Link className="button" href="/courses/new">
+                Tạo khóa học
+              </Link>
             </div>
             <ul className={styles.shelf}>
-              {courses.map((course) => <li key={course.id}><Cover course={course} /></li>)}
+              {courses.map((course) => (
+                <li key={course.id}>
+                  <Cover course={course} />
+                </li>
+              ))}
             </ul>
           </>
         )

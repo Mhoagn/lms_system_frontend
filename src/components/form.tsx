@@ -18,7 +18,10 @@ export function useSubmit() {
     }
   }, [fields]);
 
-  async function submit(action: (values: Record<string, string>) => Promise<void>, check: (values: Record<string, string>) => FieldErrors) {
+  async function submit(
+    action: (values: Record<string, string>) => Promise<void>,
+    check: (values: Record<string, string>) => FieldErrors,
+  ) {
     if (pending || !form.current) {
       return;
     }
@@ -56,7 +59,11 @@ export const check = {
   email: (value: string) =>
     !value ? "Email không được để trống." : /^[^\s@]+@[^\s@]+$/.test(value) ? "" : "Email không đúng định dạng.",
   newPassword: (value: string) =>
-    !value.trim() ? "Mật khẩu không được để trống." : value.length < 8 || value.length > 72 ? "Mật khẩu phải có từ 8 đến 72 ký tự." : "",
+    !value.trim()
+      ? "Mật khẩu không được để trống."
+      : value.length < 8 || value.length > 72
+        ? "Mật khẩu phải có từ 8 đến 72 ký tự."
+        : "",
   displayName: (value: string) => (value.trim() ? "" : "Tên hiển thị không được để trống."),
 };
 
@@ -69,16 +76,29 @@ type Labels = { label: string; error?: string; hint?: string };
 type ControlProps = { id: string; "aria-invalid"?: true; "aria-describedby"?: string };
 
 /** The label above a control and the hint or error below it. */
-function FieldFrame({ label, error, hint, children }: Labels & { children: (control: ControlProps) => React.ReactNode }) {
+function FieldFrame({
+  label,
+  error,
+  hint,
+  children,
+}: Labels & { children: (control: ControlProps) => React.ReactNode }) {
   const id = useId();
   const note = error || hint;
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       <div className="control">
-        {children({ id, "aria-invalid": error ? true : undefined, "aria-describedby": note ? `${id}-note` : undefined })}
+        {children({
+          id,
+          "aria-invalid": error ? true : undefined,
+          "aria-describedby": note ? `${id}-note` : undefined,
+        })}
       </div>
-      {note && <p id={`${id}-note`} className={error ? "note error" : "note"}>{note}</p>}
+      {note && (
+        <p id={`${id}-note`} className={error ? "note error" : "note"}>
+          {note}
+        </p>
+      )}
     </div>
   );
 }
@@ -92,7 +112,13 @@ export function Field({ label, error, hint, type, ...input }: Omit<React.Compone
         <>
           <input {...input} {...control} type={isPassword && shown ? "text" : type} />
           {isPassword && (
-            <button type="button" className="reveal" aria-pressed={shown} aria-label="Hiện mật khẩu" onClick={() => setShown(!shown)}>
+            <button
+              type="button"
+              className="reveal"
+              aria-pressed={shown}
+              aria-label="Hiện mật khẩu"
+              onClick={() => setShown(!shown)}
+            >
               {shown ? "Ẩn" : "Hiện"}
             </button>
           )}

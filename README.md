@@ -44,6 +44,9 @@ Vercel chỉ deploy nhánh `main`, cấu hình ở `vercel.json`. Trước khi m
 ## Kiểm tra trước khi push
 
 ```bash
+npm run format
 npm run typecheck
 npm run build
 ```
+
+`npm run format` dùng Prettier, cấu hình ở `.prettierrc.json`. Trong IntelliJ: Settings → Languages & Frameworks → JavaScript → Prettier, chọn Automatic Prettier configuration, thêm `css` và `json` vào ô Run for files rồi bật Run on save.
