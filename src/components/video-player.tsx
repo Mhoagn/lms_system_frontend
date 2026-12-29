@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type Ref } from "react";
 import { FormMessage } from "@/components/form";
 import { api } from "@/lib/api";
 import { playbackPath, type PlaybackLink } from "@/lib/courses";
@@ -11,7 +11,15 @@ import styles from "./video-player.module.css";
  * Plays the video of a lesson straight from the storage. The link expires after some hours. When that stops the video,
  * a new link is requested once, and the video goes on from the same place.
  */
-export function VideoPlayer({ lessonId, label }: { lessonId: string; label: string }) {
+export function VideoPlayer({
+  lessonId,
+  label,
+  ref,
+}: {
+  lessonId: string;
+  label: string;
+  ref?: Ref<HTMLVideoElement>;
+}) {
   /** Where to go on once the new link has loaded. */
   const resume = useRef<{ at: number; playing: boolean } | null>(null);
   /** A second error without any playing in between is not about the link. */
@@ -66,6 +74,7 @@ export function VideoPlayer({ lessonId, label }: { lessonId: string; label: stri
   return (
     <div className={styles.frame}>
       <video
+        ref={ref}
         className={styles.player}
         src={url || undefined}
         aria-label={label}

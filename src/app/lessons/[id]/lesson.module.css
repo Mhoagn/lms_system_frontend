@@ -36,6 +36,13 @@
 .done:empty {
   margin-right: -12px;
 }
+.watched {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 10px;
+}
 
 .turn {
   display: grid;

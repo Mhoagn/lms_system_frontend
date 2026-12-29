@@ -4,12 +4,11 @@ import Link from "next/link";
 import { Loaded } from "@/components/loaded";
 import { Markdown } from "@/components/markdown";
 import { RequireAuth } from "@/components/require-auth";
-import { Tick } from "@/components/tick";
-import { VideoPlayer } from "@/components/video-player";
 import { coursePath, formatDay, lessonPath, type Course, type Lesson } from "@/lib/courses";
 import { useApi } from "@/lib/use-api";
 import { CompleteLesson } from "./complete-lesson";
 import styles from "./lesson.module.css";
+import { WatchedVideo } from "./watched-video";
 
 export function LessonView({ id }: { id: string }) {
   return <RequireAuth roles={["STUDENT"]}>{() => <LoadLesson id={id} />}</RequireAuth>;
@@ -48,20 +47,20 @@ function Reader({ lesson, course, onChange }: { lesson: Lesson; course: Course; 
         <p className={styles.week}>Tuần {lesson.weekNo}</p>
         <h1 className={styles.title}>{lesson.title}</h1>
         {lesson.video && (
-          <div className={styles.video}>
-            <VideoPlayer lessonId={lesson.id} label={`Video: ${lesson.title}`} />
-          </div>
+          <WatchedVideo
+            lessonId={lesson.id}
+            videoId={lesson.video.id}
+            label={`Video: ${lesson.title}`}
+            completed={completed}
+            onCompleted={onChange}
+          />
         )}
         {lesson.content.trim() ? (
           <Markdown>{lesson.content}</Markdown>
         ) : (
           !lesson.video && <p className="note">Bài này chưa có nội dung.</p>
         )}
-        {lesson.video ? (
-          <WatchedLesson completed={completed} />
-        ) : (
-          <CompleteLesson id={lesson.id} completed={completed} onChange={onChange} />
-        )}
+        {!lesson.video && <CompleteLesson id={lesson.id} completed={completed} onChange={onChange} />}
       </article>
       <nav className={styles.turn} aria-label="Chuyển bài">
         {previous && (
@@ -84,18 +83,5 @@ function Reader({ lesson, course, onChange }: { lesson: Lesson; course: Course; 
         )}
       </nav>
     </>
-  );
-}
-
-/** The student cannot mark a lesson with a video. Marking it once the video was watched is the next step of phase 1. */
-function WatchedLesson({ completed }: { completed: boolean }) {
-  return completed ? (
-    <p className={`${styles.complete} ${styles.done}`}>
-      <Tick /> Đã học
-    </p>
-  ) : (
-    <p className={`note ${styles.complete}`}>
-      Bài có video sẽ do hệ thống đánh dấu khi bạn xem xong. Phần này sẽ sớm có.
-    </p>
   );
 }

@@ -8,7 +8,7 @@ import { completionPath } from "@/lib/courses";
 import { messageOf } from "@/lib/use-api";
 import styles from "./lesson.module.css";
 
-/** Only for lessons that are text alone. The system will complete lessons with a video or a quiz itself. */
+/** Only for lessons that are text alone. The system completes lessons with a video itself, and later those with a quiz. */
 export function CompleteLesson({
   id,
   completed,

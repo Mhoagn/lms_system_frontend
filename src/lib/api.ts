@@ -35,9 +35,14 @@ export class ApiError extends Error {
   }
 }
 
-type Options = { method?: "GET" | "POST" | "PUT" | "DELETE"; body?: unknown };
+type Options = {
+  method?: "GET" | "POST" | "PUT" | "DELETE";
+  body?: unknown;
+  /** Lets the request finish when the page is closed. */
+  keepalive?: boolean;
+};
 
-async function send<T>(path: string, { method = "GET", body }: Options): Promise<T> {
+async function send<T>(path: string, { method = "GET", body, keepalive }: Options): Promise<T> {
   let status = 0;
   let answer: Envelope<T>;
   try {
@@ -46,6 +51,7 @@ async function send<T>(path: string, { method = "GET", body }: Options): Promise
       headers: body === undefined ? undefined : { "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",
+      keepalive,
     });
     status = response.status;
     answer = await response.json();
