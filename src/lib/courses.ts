@@ -36,6 +36,8 @@ export type Course = {
 
 export type LessonVideo = { id: string; filename: string; sizeBytes: number; durationMs: number };
 
+export type VideoProgress = { watchedPercent: number; completed: boolean };
+
 export type PlaybackLink = { url: string; expiresAt: string };
 
 export type Lesson = LessonOutline & {
@@ -48,6 +50,7 @@ export type Lesson = LessonOutline & {
 
 export const coursePath = (id: string) => `/api/courses/${encodeURIComponent(id)}`;
 export const lessonPath = (id: string) => `/api/lessons/${encodeURIComponent(id)}`;
+export const videoProgressPath = (id: string) => `${lessonPath(id)}/video-progress`;
 export const playbackPath = (id: string) => `${lessonPath(id)}/video-playback`;
 export const completionPath = (id: string) => `${lessonPath(id)}/completion`;
 
