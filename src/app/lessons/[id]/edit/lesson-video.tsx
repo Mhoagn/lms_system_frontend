@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FormMessage } from "@/components/form";
-import { api, ApiError } from "@/lib/api";
-import { lessonPath, type LessonVideo as Video } from "@/lib/courses";
+import { VideoPlayer } from "@/components/video-player";
+import { ApiError } from "@/lib/api";
+import { type LessonVideo as Video } from "@/lib/courses";
 import {
   completeUpload,
   formatDuration,
@@ -15,8 +16,7 @@ import {
 import { messageOf } from "@/lib/use-api";
 import styles from "./lesson-video.module.css";
 
-type Step =
-  { name: "idle" } | { name: "sending"; file: File; sent: number } | { name: "checking" } | { name: "previewing" };
+type Step = { name: "idle" } | { name: "sending"; file: File; sent: number } | { name: "checking" };
 
 const IDLE: Step = { name: "idle" };
 
@@ -35,7 +35,7 @@ export function LessonVideo({ lessonId, initial, published, onBusy }: Props) {
   const [error, setError] = useState("");
   /** An upload that arrived, but whose check got no answer. It can be checked again without sending the file twice. */
   const [unchecked, setUnchecked] = useState("");
-  const [playbackUrl, setPlaybackUrl] = useState("");
+  const [watching, setWatching] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
   const upload = useRef<AbortController | null>(null);
 
@@ -76,7 +76,7 @@ export function LessonVideo({ lessonId, initial, published, onBusy }: Props) {
     try {
       const lesson = await completeUpload(lessonId, videoId);
       setVideo(lesson.video ?? null);
-      setPlaybackUrl("");
+      setWatching(false);
       setUnchecked("");
     } catch (problem) {
       const noAnswer = problem instanceof ApiError && (problem.status === 0 || problem.status >= 500);
@@ -97,19 +97,6 @@ export function LessonVideo({ lessonId, initial, published, onBusy }: Props) {
     }
   }
 
-  async function preview() {
-    setStep({ name: "previewing" });
-    setError("");
-    try {
-      const link = await api<{ url: string }>(`${lessonPath(lessonId)}/video-playback`);
-      setPlaybackUrl(link.url);
-    } catch (problem) {
-      setError(messageOf(problem));
-    } finally {
-      setStep(IDLE);
-    }
-  }
-
   const idle = step.name === "idle";
   const percent = step.name === "sending" ? Math.floor((step.sent / step.file.size) * 100) : 0;
 
@@ -127,18 +114,10 @@ export function LessonVideo({ lessonId, initial, published, onBusy }: Props) {
           </span>
         </p>
       )}
-      {playbackUrl && (
-        <video
-          className={styles.player}
-          src={playbackUrl}
-          controls
-          playsInline
-          preload="metadata"
-          onError={() => {
-            setPlaybackUrl("");
-            setError("Không phát được video. Link xem có thể đã hết hạn, hãy bấm Xem thử lại.");
-          }}
-        />
+      {video && watching && (
+        <div className={styles.player}>
+          <VideoPlayer key={video.id} lessonId={lessonId} label="Xem thử video của bài" />
+        </div>
       )}
 
       {step.name === "sending" && (
@@ -158,24 +137,19 @@ export function LessonVideo({ lessonId, initial, published, onBusy }: Props) {
         {step.name === "checking" ? "Đã tải lên xong. Đang kiểm tra video…" : ""}
       </p>
 
-      {(idle || step.name === "previewing") && (
+      {idle && (
         <div className={styles.actions}>
           {unchecked && (
-            <button className="button small" type="button" disabled={!idle} onClick={() => void checkAgain()}>
+            <button className="button small" type="button" onClick={() => void checkAgain()}>
               Kiểm tra lại video vừa tải
             </button>
           )}
-          {video && !playbackUrl && (
-            <button className="button outline small" type="button" disabled={!idle} onClick={() => void preview()}>
-              {idle ? "Xem thử" : "Đang mở…"}
+          {video && !watching && (
+            <button className="button outline small" type="button" onClick={() => setWatching(true)}>
+              Xem thử
             </button>
           )}
-          <button
-            className="button outline small"
-            type="button"
-            disabled={!idle}
-            onClick={() => picker.current?.click()}
-          >
+          <button className="button outline small" type="button" onClick={() => picker.current?.click()}>
             {video ? "Thay video khác" : "Chọn video"}
           </button>
           <input

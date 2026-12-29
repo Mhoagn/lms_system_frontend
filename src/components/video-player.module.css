@@ -1,0 +1,20 @@
+.frame {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+/* Holds its place before the size of the video is known, so the text below does not jump. */
+.player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 75vh;
+  border: 1px solid var(--grid-strong);
+  border-radius: 8px;
+  background: var(--ink-strong);
+}
+.problem {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}

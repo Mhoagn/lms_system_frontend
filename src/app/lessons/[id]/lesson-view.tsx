@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Loaded } from "@/components/loaded";
 import { Markdown } from "@/components/markdown";
 import { RequireAuth } from "@/components/require-auth";
+import { Tick } from "@/components/tick";
+import { VideoPlayer } from "@/components/video-player";
 import { coursePath, formatDay, lessonPath, type Course, type Lesson } from "@/lib/courses";
 import { useApi } from "@/lib/use-api";
 import { CompleteLesson } from "./complete-lesson";
@@ -35,6 +37,7 @@ function Reader({ lesson, course, onChange }: { lesson: Lesson; course: Course; 
   const index = all.findIndex((item) => item.id === lesson.id);
   const previous = all[index - 1];
   const next = all[index + 1];
+  const completed = course.completedLessonIds.includes(lesson.id);
 
   return (
     <>
@@ -44,19 +47,20 @@ function Reader({ lesson, course, onChange }: { lesson: Lesson; course: Course; 
       <article className={styles.sheet}>
         <p className={styles.week}>Tuần {lesson.weekNo}</p>
         <h1 className={styles.title}>{lesson.title}</h1>
+        {lesson.video && (
+          <div className={styles.video}>
+            <VideoPlayer lessonId={lesson.id} label={`Video: ${lesson.title}`} />
+          </div>
+        )}
         {lesson.content.trim() ? (
           <Markdown>{lesson.content}</Markdown>
         ) : (
-          <p className="note">Bài này chưa có nội dung.</p>
+          !lesson.video && <p className="note">Bài này chưa có nội dung.</p>
         )}
         {lesson.video ? (
-          <p className={`note ${styles.complete}`}>Bài này có video. Phần xem video sẽ sớm có ở đây.</p>
+          <WatchedLesson completed={completed} />
         ) : (
-          <CompleteLesson
-            id={lesson.id}
-            completed={course.completedLessonIds.includes(lesson.id)}
-            onChange={onChange}
-          />
+          <CompleteLesson id={lesson.id} completed={completed} onChange={onChange} />
         )}
       </article>
       <nav className={styles.turn} aria-label="Chuyển bài">
@@ -80,5 +84,18 @@ function Reader({ lesson, course, onChange }: { lesson: Lesson; course: Course; 
         )}
       </nav>
     </>
+  );
+}
+
+/** The student cannot mark a lesson with a video. Marking it once the video was watched is the next step of phase 1. */
+function WatchedLesson({ completed }: { completed: boolean }) {
+  return completed ? (
+    <p className={`${styles.complete} ${styles.done}`}>
+      <Tick /> Đã học
+    </p>
+  ) : (
+    <p className={`note ${styles.complete}`}>
+      Bài có video sẽ do hệ thống đánh dấu khi bạn xem xong. Phần này sẽ sớm có.
+    </p>
   );
 }
