@@ -9,6 +9,11 @@
   flex: 1 1 320px;
   overflow-wrap: anywhere;
 }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .title {
   overflow-wrap: anywhere;
 }

@@ -31,9 +31,16 @@ function InstructorCourse({ id }: { id: string }) {
           </Link>
           <div className={styles.head}>
             <h1>{course.title}</h1>
-            <Link className="button outline" href={`/courses/${course.id}/edit`}>
-              Sửa thông tin
-            </Link>
+            <div className={styles.links}>
+              {course.status === "PUBLISHED" && (
+                <Link className="button outline" href={`/courses/${course.id}/students`}>
+                  Danh sách lớp
+                </Link>
+              )}
+              <Link className="button outline" href={`/courses/${course.id}/edit`}>
+                Sửa thông tin
+              </Link>
+            </div>
           </div>
           <p className={styles.facts}>
             {course.totalWeeks} tuần, bắt đầu {formatDay(course.startDate)}

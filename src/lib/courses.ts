@@ -34,6 +34,15 @@ export type Course = {
   completedLessonIds: string[];
 };
 
+export type ClassList = {
+  courseId: string;
+  courseTitle: string;
+  /** Null in a draft. */
+  joinCode: string | null;
+  lessonCount: number;
+  students: { studentId: string; displayName: string; enrolledAt: string; completedCount: number }[];
+};
+
 export type LessonVideo = { id: string; filename: string; sizeBytes: number; durationMs: number };
 
 export type VideoProgress = { watchedPercent: number; completed: boolean };
@@ -49,6 +58,7 @@ export type Lesson = LessonOutline & {
 };
 
 export const coursePath = (id: string) => `/api/courses/${encodeURIComponent(id)}`;
+export const classListPath = (id: string) => `${coursePath(id)}/students`;
 export const lessonPath = (id: string) => `/api/lessons/${encodeURIComponent(id)}`;
 export const videoProgressPath = (id: string) => `${lessonPath(id)}/video-progress`;
 export const playbackPath = (id: string) => `${lessonPath(id)}/video-playback`;
