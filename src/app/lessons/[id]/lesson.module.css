@@ -15,6 +15,10 @@
   overflow-wrap: anywhere;
 }
 
+.video {
+  margin-bottom: 28px;
+}
+
 .complete {
   display: flex;
   flex-wrap: wrap;

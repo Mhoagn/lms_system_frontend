@@ -36,6 +36,8 @@ export type Course = {
 
 export type LessonVideo = { id: string; filename: string; sizeBytes: number; durationMs: number };
 
+export type PlaybackLink = { url: string; expiresAt: string };
+
 export type Lesson = LessonOutline & {
   courseId: string;
   content: string;
@@ -46,6 +48,7 @@ export type Lesson = LessonOutline & {
 
 export const coursePath = (id: string) => `/api/courses/${encodeURIComponent(id)}`;
 export const lessonPath = (id: string) => `/api/lessons/${encodeURIComponent(id)}`;
+export const playbackPath = (id: string) => `${lessonPath(id)}/video-playback`;
 export const completionPath = (id: string) => `${lessonPath(id)}/completion`;
 
 /** "2027-01-04" to "04/01/2027". Cuts the text, because a Date could shift the day in another time zone. */
